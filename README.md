@@ -1,70 +1,65 @@
-# Getting Started with Create React App
+# Baptiste Chaudron — Portfolio
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+Source code of my personal portfolio: who I am, my skills, my projects and my CV.
+The site is available in French and English, with a light and a dark theme.
 
-## Available Scripts
+## Tech stack
 
-In the project directory, you can run:
+- [React 19](https://react.dev/) and [TypeScript](https://www.typescriptlang.org/)
+- [Vite](https://vite.dev/) for the dev server and build
+- [Tailwind CSS 3](https://v3.tailwindcss.com/) for styling
+- [React Router 7](https://reactrouter.com/) for navigation
 
-### `npm start`
+## Getting started
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
+You need Node.js 20 or later.
 
-The page will reload if you make edits.\
-You will also see any lint errors in the console.
+```bash
+git clone https://github.com/BaptChau/react-portfolio.git
+cd react-portfolio
+npm install
+npm run dev
+```
 
-### `npm test`
+The site opens at <http://localhost:3000>.
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+| Command             | Description                                      |
+| ------------------- | ------------------------------------------------ |
+| `npm run dev`       | Start the dev server                             |
+| `npm run build`     | Type-check, then build for production in `build/` |
+| `npm run preview`   | Serve the production build locally               |
+| `npm run typecheck` | Type-check only                                  |
 
-### `npm run build`
+## Project structure
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+```
+src/
+├── assets/       Images and CV
+├── components/   Shared components
+├── hooks/        useTheme (light / dark theme)
+├── i18n/         Translations and language context
+├── pages/        One component per route
+├── App.tsx       Navigation bar and routes
+└── index.css     Tailwind layers and colour classes
+```
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+## Translations
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+All text lives in `src/i18n/fr.tsx` and `src/i18n/en.tsx`. Components read it with the `useLanguage` hook:
 
-### `npm run eject`
+```tsx
+const { t } = useLanguage();
 
-**Note: this is a one-way operation. Once you `eject`, you can’t go back!**
+return <h2>{t.about.skillsTitle}</h2>;
+```
 
-If you aren’t satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+The first visit uses the browser's language: French if it is set to French, English otherwise.
+The FR / EN button in the navigation bar switches language, and the choice is saved in `localStorage`.
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you’re on your own.
+To add or change text, edit both files. The French file defines the `Translation` type, so
+`npm run typecheck` fails if a key is missing in English. Technology badges are shown as is, unless
+they have an entry in `tags`.
 
-You don’t have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn’t feel obligated to use this feature. However we understand that this tool wouldn’t be useful if you couldn’t customize it when you are ready for it.
+## Contact
 
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+[LinkedIn](https://www.linkedin.com/in/baptiste-chaudron-61a118161/) · [GitHub](https://github.com/BaptChau)

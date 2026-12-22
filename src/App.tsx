@@ -2,6 +2,7 @@ import { useState, type ReactNode } from 'react';
 import { BrowserRouter as Router, Routes, Route, Link, useLocation } from 'react-router-dom';
 import { FiSun, FiMoon, FiMenu, FiX } from 'react-icons/fi';
 import { useTheme } from './hooks/useTheme';
+import { useLanguage } from './i18n';
 import Footer from './components/Footer';
 import HomePage from './pages/HomePage';
 import AboutPage from './pages/AboutPage';
@@ -39,6 +40,7 @@ function NavLink({ to, children, onClick }: NavLinkProps) {
 function Navbar() {
   const [open, setOpen] = useState(false);
   const [dark, toggleTheme] = useTheme();
+  const { lang, t, toggleLang } = useLanguage();
 
   return (
     <nav className="c-nav sticky top-0 z-50 backdrop-blur">
@@ -50,13 +52,21 @@ function Navbar() {
 
         {/* Desktop */}
         <div className="hidden md:flex items-center gap-1">
-          <NavLink to="/">Accueil</NavLink>
-          <NavLink to="/a-propos">À Propos</NavLink>
-          <NavLink to="/contact">Contact</NavLink>
+          <NavLink to="/">{t.nav.home}</NavLink>
+          <NavLink to="/a-propos">{t.nav.about}</NavLink>
+          <NavLink to="/contact">{t.nav.contact}</NavLink>
+          <button
+            onClick={toggleLang}
+            aria-label={t.nav.switchLanguage}
+            title={t.nav.switchLanguage}
+            className="ml-3 p-2 rounded-lg text-sm font-semibold c-muted hover:c-text hover:c-panel transition-colors duration-200"
+          >
+            {lang === 'fr' ? 'EN' : 'FR'}
+          </button>
           <button
             onClick={toggleTheme}
-            aria-label="Changer de thème"
-            className="ml-3 p-2 rounded-lg c-muted hover:c-text hover:c-panel transition-colors duration-200"
+            aria-label={t.nav.toggleTheme}
+            className="p-2 rounded-lg c-muted hover:c-text hover:c-panel transition-colors duration-200"
           >
             {dark ? <FiSun size={18} /> : <FiMoon size={18} />}
           </button>
@@ -65,15 +75,23 @@ function Navbar() {
         {/* Mobile controls */}
         <div className="md:hidden flex items-center gap-1">
           <button
+            onClick={toggleLang}
+            aria-label={t.nav.switchLanguage}
+            title={t.nav.switchLanguage}
+            className="p-2 rounded-lg text-sm font-semibold c-muted hover:c-text hover:c-panel transition-colors duration-200"
+          >
+            {lang === 'fr' ? 'EN' : 'FR'}
+          </button>
+          <button
             onClick={toggleTheme}
-            aria-label="Changer de thème"
+            aria-label={t.nav.toggleTheme}
             className="p-2 rounded-lg c-muted hover:c-text hover:c-panel transition-colors duration-200"
           >
             {dark ? <FiSun size={18} /> : <FiMoon size={18} />}
           </button>
           <button
             onClick={() => setOpen(!open)}
-            aria-label="Menu"
+            aria-label={t.nav.menu}
             className="p-2 rounded-lg c-muted hover:c-text hover:c-panel transition-colors duration-200"
           >
             {open ? <FiX size={20} /> : <FiMenu size={20} />}
@@ -84,9 +102,9 @@ function Navbar() {
       {/* Mobile menu */}
       {open && (
         <div className="md:hidden border-t c-divider c-panel px-4 py-3 flex flex-col gap-1">
-          <NavLink to="/"         onClick={() => setOpen(false)}>Accueil</NavLink>
-          <NavLink to="/a-propos" onClick={() => setOpen(false)}>À Propos</NavLink>
-          <NavLink to="/contact"  onClick={() => setOpen(false)}>Contact</NavLink>
+          <NavLink to="/"         onClick={() => setOpen(false)}>{t.nav.home}</NavLink>
+          <NavLink to="/a-propos" onClick={() => setOpen(false)}>{t.nav.about}</NavLink>
+          <NavLink to="/contact"  onClick={() => setOpen(false)}>{t.nav.contact}</NavLink>
         </div>
       )}
     </nav>

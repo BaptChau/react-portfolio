@@ -1,5 +1,7 @@
 import { Link } from 'react-router-dom';
 import { FiGithub, FiLinkedin, FiExternalLink } from 'react-icons/fi';
+import { useLanguage } from '../i18n';
+import type { Translation } from '../i18n/fr';
 import photo from '../assets/avatar-gratuit.png';
 
 const skills = [
@@ -9,52 +11,60 @@ const skills = [
   'Docker', 'Git', 'Azure OpenAI', 'Agile / Scrum',
 ];
 
-const projects = [
+type Project = {
+  id: keyof Translation['home']['projects'];
+  title: string;
+  tech: string[];
+  github: string | null;
+  demo: string | null;
+};
+
+const projects: Project[] = [
   {
+    id: 'monDepute',
     title: 'Mon Député',
-    description: "Consultation des députés de l'Assemblée nationale et de leurs votes à partir des données ouvertes (~8 400 scrutins actualisés toutes les 6 h). API Flask, SPA Vue 3, déploiement Docker Compose.",
     tech: ['Python', 'Flask', 'Vue.js', 'TypeScript', 'Docker'],
     github: null,
     demo: 'https://mon-depute.eu/',
   },
   {
+    id: 'techMapper',
     title: 'Tech Mapper',
-    description: "Base de connaissance pour associer chaque technologie à son langage. Full-stack : frontend Vue-style, API Express/Node.js avec auth Basic, données JSON.",
     tech: ['Node.js', 'Express', 'JavaScript', 'HTML/CSS'],
     github: 'https://github.com/BaptChau/tech-mapper',
     demo: 'https://tech-mapper.fr/',
   },
   {
+    id: 'blogApi',
     title: 'Personal Blog API',
-    description: "API REST pour un blog personnel. Architecture MVC (controllers / routes / models / middleware), authentification JWT, Express v5.",
     tech: ['Node.js', 'Express v5', 'JWT', 'REST API'],
     github: 'https://github.com/BaptChau/personal-blog-api',
     demo: null,
   },
   {
+    id: 'todoApi',
     title: 'Todo List API',
-    description: "API REST de gestion de tâches en Python. Flask comme framework web, SQLAlchemy pour l'ORM et la persistance.",
     tech: ['Python', 'Flask', 'SQLAlchemy', 'REST API'],
     github: 'https://github.com/BaptChau/todo-list-api',
     demo: null,
   },
   {
+    id: 'yugiProba',
     title: 'Yugi Proba',
-    description: "CLI Python pour analyser les probabilités de mains d'ouverture à Yu-Gi-Oh!. Aucune dépendance externe — logique probabiliste pure.",
     tech: ['Python', 'CLI', 'Algorithmique'],
     github: 'https://github.com/BaptChau/yugi-proba',
     demo: null,
   },
   {
+    id: 'numberGuessing',
     title: 'Number Guessing Game (Go)',
-    description: "Jeu de devinette implémenté en Go. Projet d'apprentissage du langage illustrant une approche multi-langage.",
     tech: ['Go'],
     github: 'https://github.com/BaptChau/numberGuessingGame-GO',
     demo: null,
   },
   {
+    id: 'blockchain',
     title: 'Blockchain (Python)',
-    description: "Implémentation simplifiée d'une blockchain en Python. Exploration des fondamentaux : blocs, hachage, chaîne de validation.",
     tech: ['Python', 'Cryptographie'],
     github: 'https://github.com/BaptChau/blockchain',
     demo: null,
@@ -62,6 +72,7 @@ const projects = [
 ];
 
 export default function HomePage() {
+  const { t } = useLanguage();
   return (
     <>
       {/* ── Hero ── */}
@@ -72,21 +83,18 @@ export default function HomePage() {
           <div className="flex flex-col-reverse md:flex-row items-center gap-12">
             <div className="flex-1">
               <span className="inline-block c-accent-badge text-xs font-bold tracking-widest uppercase px-3 py-1 rounded-full mb-5">
-                Développeur Full Stack Confirmé
+                {t.home.badge}
               </span>
               <h1 className="text-5xl md:text-6xl font-extrabold leading-tight mb-3 c-text">
-                Bonjour, je suis<br />
+                {t.home.greeting}<br />
                 <span className="c-accent">Baptiste</span>
               </h1>
               <p className="c-muted text-lg mb-8 max-w-lg leading-relaxed">
-                Full Stack depuis 2021, spécialisé{' '}
-                <span className="c-accent font-semibold">PHP/Symfony</span> et{' '}
-                <span className="c-accent font-semibold">Vue.js</span>.
-                Expérience en environnement bancaire critique (Boursorama). Curieux, rigoureux, orienté solutions.
+                {t.home.intro}
               </p>
               <div className="flex flex-wrap gap-3 mb-7">
-                <Link to="/a-propos" className="c-btn-primary">En savoir plus</Link>
-                <Link to="/contact"  className="c-btn-outline">Me contacter</Link>
+                <Link to="/a-propos" className="c-btn-primary">{t.home.learnMore}</Link>
+                <Link to="/contact"  className="c-btn-outline">{t.home.contactMe}</Link>
               </div>
               <div className="flex gap-4">
                 <a href="https://github.com/BaptChau" target="_blank" rel="noreferrer"
@@ -116,7 +124,7 @@ export default function HomePage() {
       <section className="c-panel py-20 px-4">
         <div className="max-w-5xl mx-auto">
           <h2 className="text-3xl font-extrabold c-text mb-1">
-            Compétences <span className="c-accent">Techniques</span>
+            {t.home.skillsTitle}
           </h2>
           <div className="w-12 h-0.5 c-divider-accent mb-10" />
           <div className="flex flex-wrap gap-2.5">
@@ -131,7 +139,7 @@ export default function HomePage() {
       <section className="c-page py-20 px-4">
         <div className="max-w-5xl mx-auto">
           <h2 className="text-3xl font-extrabold c-text mb-1">
-            Mes <span className="c-accent">Projets</span>
+            {t.home.projectsTitle}
           </h2>
           <div className="w-12 h-0.5 c-divider-accent mb-10" />
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
@@ -144,10 +152,10 @@ export default function HomePage() {
                   <span className="font-bold text-base c-text">{p.title}</span>
                 </div>
                 <div className="p-5 flex flex-col flex-1">
-                  <p className="c-muted text-sm leading-relaxed flex-1 mb-4">{p.description}</p>
+                  <p className="c-muted text-sm leading-relaxed flex-1 mb-4">{t.home.projects[p.id]}</p>
                   <div className="flex flex-wrap gap-1.5 mb-4">
-                    {p.tech.map((t) => (
-                      <span key={t} className="c-tech-badge">{t}</span>
+                    {p.tech.map((tech) => (
+                      <span key={tech} className="c-tech-badge">{t.tags[tech] ?? tech}</span>
                     ))}
                   </div>
                   <div className="flex flex-wrap gap-2">
@@ -156,7 +164,7 @@ export default function HomePage() {
                         className="flex items-center gap-1.5 text-xs font-semibold
                           c-accent-bg text-white px-3 py-1.5 rounded-md
                           hover:opacity-80 transition-opacity duration-200">
-                        <FiExternalLink size={12} /> Demo live
+                        <FiExternalLink size={12} /> {t.home.liveDemo}
                       </a>
                     )}
                     {p.github && (
