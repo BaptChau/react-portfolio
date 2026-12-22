@@ -1,22 +1,24 @@
 import { FiGithub, FiLinkedin, FiFileText } from 'react-icons/fi';
 import { Link } from 'react-router-dom';
-
-const links = [
-  { href: 'https://www.linkedin.com/in/baptiste-chaudron-61a118161/', external: true,  icon: <FiLinkedin size={38} />, label: 'LinkedIn', sub: 'baptiste-chaudron' },
-  { href: 'https://github.com/BaptChau',                              external: true,  icon: <FiGithub size={38} />,   label: 'GitHub',   sub: 'BaptChau' },
-  { href: '/cv-baptiste',                                              external: false, icon: <FiFileText size={38} />, label: 'CV',       sub: 'Voir en ligne' },
-];
+import { useLanguage } from '../i18n';
 
 export default function ContactPage() {
+  const { t } = useLanguage();
+
+  const links = [
+    { href: 'https://www.linkedin.com/in/baptiste-chaudron-61a118161/', external: true,  icon: <FiLinkedin size={38} />, label: 'LinkedIn', sub: 'baptiste-chaudron' },
+    { href: 'https://github.com/BaptChau',                              external: true,  icon: <FiGithub size={38} />,   label: 'GitHub',   sub: 'BaptChau' },
+    { href: '/cv-baptiste',                                              external: false, icon: <FiFileText size={38} />, label: t.contact.cv, sub: t.cv.viewOnline },
+  ];
+
   return (
     <div className="max-w-3xl mx-auto px-4 py-16">
       <h1 className="text-4xl font-extrabold c-text mb-1">
-        Parlons <span className="c-accent">!</span>
+        {t.contact.title}
       </h1>
       <div className="w-12 h-0.5 c-divider-accent mb-4" />
       <p className="c-muted mb-12 leading-relaxed">
-        Vous avez un projet, une opportunité ou juste envie d'échanger ?
-        Retrouvez-moi sur les réseaux ci-dessous.
+        {t.contact.intro}
       </p>
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
         {links.map(({ href, external, icon, label, sub }) => {

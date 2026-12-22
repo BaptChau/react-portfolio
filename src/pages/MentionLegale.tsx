@@ -1,40 +1,39 @@
+import { useLanguage } from '../i18n';
 
 export default function MentionLegal() {
+  const { t } = useLanguage();
   return (
     <div className="max-w-3xl mx-auto px-4 py-16">
       <h1 className="text-3xl font-extrabold c-text mb-1">
-        Mentions <span className="c-accent">Légales</span>
+        {t.legal.title}
       </h1>
       <div className="w-12 h-0.5 c-divider-accent mb-8" />
       <div className="c-card rounded-xl p-8 space-y-6 text-sm c-muted leading-relaxed">
         <div>
-          <p className="font-bold c-text mb-1">Éditeur du site</p>
-          <p>Baptiste Chaudron — Particulier<br />
+          <p className="font-bold c-text mb-1">{t.legal.publisherTitle}</p>
+          <p>Baptiste Chaudron — {t.legal.publisherStatus}<br />
           Vandœuvre-lès-Nancy, France<br />
-          Contact : <a href="mailto:chaudron964@gmail.com" className="c-accent hover:underline">chaudron964@gmail.com</a>
+          {t.legal.contactLabel} <a href="mailto:chaudron964@gmail.com" className="c-accent hover:underline">chaudron964@gmail.com</a>
           </p>
         </div>
         <div>
-          <p className="font-bold c-text mb-1">Hébergeur</p>
+          <p className="font-bold c-text mb-1">{t.legal.hostTitle}</p>
           <p>Vercel Inc.<br />
-          440 N Barranca Ave #4133, Covina, CA 91723, États-Unis<br />
+          440 N Barranca Ave #4133, Covina, CA 91723, {t.legal.hostCountry}<br />
           <a href="https://vercel.com" target="_blank" rel="noreferrer" className="c-accent hover:underline">vercel.com</a>
           </p>
         </div>
         <div>
-          <p className="font-bold c-text mb-1">Propriété intellectuelle</p>
-          <p>L'ensemble du contenu de ce site (textes, structure, code) est la propriété exclusive
-          de Baptiste Chaudron. Toute reproduction, même partielle, est interdite sans autorisation préalable.</p>
+          <p className="font-bold c-text mb-1">{t.legal.ipTitle}</p>
+          <p>{t.legal.ip}</p>
         </div>
         <div>
-          <p className="font-bold c-text mb-1">Données personnelles</p>
-          <p>Ce site ne collecte aucune donnée personnelle et n'utilise pas de cookies de traçage.
-          Aucun formulaire de contact n'est présent sur ce site.</p>
+          <p className="font-bold c-text mb-1">{t.legal.dataTitle}</p>
+          <p>{t.legal.data}</p>
         </div>
         <div>
-          <p className="font-bold c-text mb-1">Responsabilité</p>
-          <p>Les informations présentes sur ce site sont fournies à titre indicatif.
-          Baptiste Chaudron ne saurait être tenu responsable des erreurs ou omissions éventuelles.</p>
+          <p className="font-bold c-text mb-1">{t.legal.liabilityTitle}</p>
+          <p>{t.legal.liability}</p>
         </div>
       </div>
     </div>
